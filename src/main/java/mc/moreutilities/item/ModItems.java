@@ -1,23 +1,33 @@
 package mc.moreutilities.item;
 
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Registry;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.component.Consumables;
 
 import mc.moreutilities.MoreUtilities;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
-import net.minecraft.world.item.CreativeModeTabs;
 
 public class ModItems {
+
+    public static final Item GLASS_JAR = register("glass_jar", new Item.Properties());
 
     public static final Item HONEY_BREAD = register("honey_bread", new Item.Properties().food(new FoodProperties.Builder()
             .nutrition(8)
             .saturationModifier(0.6f)
             .build()));
+
+    public static final Item SWEET_BERRY_JAM = register("sweet_berry_jam", new Item.Properties().stacksTo(16).usingConvertsTo(GLASS_JAR).food(new FoodProperties.Builder()
+            .nutrition(6)
+            .saturationModifier(0.3f)
+            .build(),
+            Consumables.defaultDrink().sound(SoundEvents.HONEY_DRINK).build()));
 
     private static Item register(String name, Item.Properties properties) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, MoreUtilities.id(name));
@@ -26,6 +36,11 @@ public class ModItems {
     }
 
     public static void initialize() {
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(tab -> tab.accept(HONEY_BREAD));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(tab -> {
+                                                                                                                                tab.accept(HONEY_BREAD);
+                                                                                                                                tab.accept(SWEET_BERRY_JAM);
+                                                                                                                            }
+        );
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(tab -> tab.accept(GLASS_JAR));
     }
 }
