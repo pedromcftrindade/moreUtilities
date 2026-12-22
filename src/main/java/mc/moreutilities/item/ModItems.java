@@ -9,9 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.component.Consumables;
-
 import mc.moreutilities.MoreUtilities;
-
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 
 public class ModItems {
@@ -23,11 +21,16 @@ public class ModItems {
             .saturationModifier(0.6f)
             .build()));
 
-    public static final Item SWEET_BERRY_JAM = register("sweet_berry_jam", new Item.Properties().stacksTo(16).usingConvertsTo(GLASS_JAR).food(new FoodProperties.Builder()
-            .nutrition(6)
-            .saturationModifier(0.3f)
-            .build(),
+    public static final Item SWEET_BERRY_JAM = register("sweet_berry_jam", new Item.Properties().stacksTo(16).craftRemainder(GLASS_JAR).usingConvertsTo(GLASS_JAR).food(new FoodProperties.Builder()
+                    .nutrition(6)
+                    .saturationModifier(0.3f)
+                    .build(),
             Consumables.defaultDrink().sound(SoundEvents.HONEY_DRINK).build()));
+
+    public static final Item SWEET_BERRY_PIE = register("sweet_berry_pie", new Item.Properties().food(new FoodProperties.Builder()
+            .nutrition(8)
+            .saturationModifier(0.3f)
+            .build()));
 
     private static Item register(String name, Item.Properties properties) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, MoreUtilities.id(name));
@@ -36,10 +39,12 @@ public class ModItems {
     }
 
     public static void initialize() {
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(tab -> {
-                                                                                                                                tab.accept(HONEY_BREAD);
-                                                                                                                                tab.accept(SWEET_BERRY_JAM);
-                                                                                                                            }
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(tab ->
+                {
+                    tab.accept(HONEY_BREAD);
+                    tab.accept(SWEET_BERRY_JAM);
+                    tab.accept(SWEET_BERRY_PIE);
+                }
         );
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(tab -> tab.accept(GLASS_JAR));
     }
