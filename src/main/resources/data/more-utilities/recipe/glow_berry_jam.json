@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "more-utilities:glass_jar",
+    "minecraft:glow_berries",
+    "minecraft:glow_berries",
+    "minecraft:glow_berries"
+  ],
+  "result": {
+    "id": "more-utilities:glow_berry_jam"
+  }
+}
